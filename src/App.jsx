@@ -1,240 +1,303 @@
 import React from "react";
 
+const experiences = [
+  {
+    company: "Company Name",
+    role: "Senior Software Engineer",
+    period: "2023 — Present",
+    description:
+      "Leading the development of scalable web applications, collaborating across product and engineering teams, and improving application performance and user experience.",
+  },
+  {
+    company: "Previous Company",
+    role: "Software Engineer",
+    period: "2021 — 2023",
+    description:
+      "Built and maintained production-grade applications, developed reusable components, and worked closely with designers and product managers.",
+  },
+  {
+    company: "Earlier Company",
+    role: "Junior Developer",
+    period: "2019 — 2021",
+    description:
+      "Worked on frontend and backend features while building a strong foundation in software engineering and modern web technologies.",
+  },
+];
+
 const projects = [
   {
-    title: "E-Commerce Platform",
+    title: "Project One",
     description:
-      "A modern shopping platform with product filtering, cart management, authentication, and responsive UI.",
-    tags: ["React", "Tailwind", "Node.js"],
-    color: "from-violet-500 to-indigo-500",
+      "A modern web application designed to solve a real-world problem with a clean and intuitive user experience.",
+    tags: ["React", "Node.js", "PostgreSQL"],
+    link: "#",
   },
   {
-    title: "Analytics Dashboard",
+    title: "Project Two",
     description:
-      "A responsive analytics dashboard featuring charts, KPIs, tables, and a clean data-focused interface.",
-    tags: ["React", "Charts", "Tailwind"],
-    color: "from-cyan-500 to-blue-500",
+      "A scalable platform featuring authentication, dashboards, data visualization, and a responsive interface.",
+    tags: ["Next.js", "TypeScript", "Tailwind"],
+    link: "#",
   },
   {
-    title: "Task Management App",
+    title: "Project Three",
     description:
-      "A productivity application for managing projects, tasks, priorities, and team workflows.",
-    tags: ["React", "Firebase", "Tailwind"],
-    color: "from-pink-500 to-rose-500",
+      "An automation-focused product that simplifies complex workflows and saves users valuable time.",
+    tags: ["Python", "API", "AWS"],
+    link: "#",
   },
 ];
 
 const skills = [
-  "React.js",
+  "React",
   "JavaScript",
   "TypeScript",
-  "Tailwind CSS",
   "Next.js",
   "Node.js",
-  "Git & GitHub",
+  "Python",
+  "Tailwind CSS",
   "REST APIs",
+  "PostgreSQL",
+  "Git",
+  "AWS",
+  "Docker",
 ];
 
-function App() {
+function ArrowUpRight() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      {/* Navbar */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950/80 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#home" className="text-xl font-bold tracking-tight">
-            Alex<span className="text-violet-400">.</span>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  );
+}
+
+function GithubIcon() {
+  return (
+    <svg
+      width="19"
+      height="19"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6-.01c2.3-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z" />
+    </svg>
+  );
+}
+
+function LinkedinIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+    >
+      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.62 0 4.29 2.38 4.29 5.47v6.28ZM5.32 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM3.54 20.45H7.1V8.99H3.54v11.46ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" />
+    </svg>
+  );
+}
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-[#fafafa] text-zinc-900 selection:bg-zinc-900 selection:text-white">
+      {/* Navigation */}
+      <header className="fixed left-0 right-0 top-0 z-50">
+        <nav className="mx-auto mt-4 flex max-w-6xl items-center justify-between rounded-full border border-zinc-200/80 bg-white/80 px-5 py-3 shadow-sm backdrop-blur-xl">
+          <a href="#" className="text-sm font-bold tracking-tight">
+            YOURNAME<span className="text-zinc-400">.</span>
           </a>
 
-          <div className="hidden items-center gap-8 text-sm text-slate-300 md:flex">
-            <a href="#about" className="transition hover:text-white">
+          <div className="hidden items-center gap-7 text-sm text-zinc-500 md:flex">
+            <a href="#about" className="transition hover:text-zinc-900">
               About
             </a>
-            <a href="#skills" className="transition hover:text-white">
-              Skills
+            <a href="#experience" className="transition hover:text-zinc-900">
+              Experience
             </a>
-            <a href="#projects" className="transition hover:text-white">
+            <a href="#projects" className="transition hover:text-zinc-900">
               Projects
             </a>
-            <a href="#contact" className="transition hover:text-white">
+            <a href="#contact" className="transition hover:text-zinc-900">
               Contact
             </a>
           </div>
 
           <a
             href="#contact"
-            className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-violet-100"
+            className="rounded-full bg-zinc-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-zinc-700"
           >
-            Let's Talk
+            Let's talk
           </a>
         </nav>
       </header>
 
       <main>
         {/* Hero */}
-        <section
-          id="home"
-          className="relative flex min-h-screen items-center overflow-hidden"
-        >
-          <div className="absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-violet-600/20 blur-[120px]" />
-          <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-blue-600/10 blur-[100px]" />
+        <section className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24">
+          {/* Decorative background */}
+          <div className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-zinc-200/40 blur-3xl" />
+            <div
+              className="absolute inset-0 opacity-[0.035]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
+                backgroundSize: "48px 48px",
+              }}
+            />
+          </div>
 
-          <div className="relative mx-auto grid max-w-6xl gap-16 px-6 pb-20 pt-32 md:grid-cols-[1.3fr_0.7fr] md:items-center">
-            <div>
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-400/20 bg-violet-400/10 px-4 py-2 text-sm text-violet-300">
-                <span className="h-2 w-2 rounded-full bg-green-400" />
-                Available for freelance work
+          <div className="mx-auto w-full max-w-6xl">
+            <div className="max-w-4xl">
+              <div className="mb-7 flex items-center gap-3">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+                <span className="text-sm text-zinc-500">
+                  Available for selected opportunities
+                </span>
               </div>
 
-              <h1 className="max-w-4xl text-5xl font-black leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+              <h1 className="text-5xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-7xl lg:text-8xl">
                 I build digital
-                <span className="block bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
-                  experiences.
-                </span>
+                <br />
+                <span className="text-zinc-400">experiences that matter.</span>
               </h1>
 
-              <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-400">
-                I'm Alex, a frontend developer focused on creating fast,
-                accessible, and beautiful web applications with React and
-                modern technologies.
+              <p className="mt-8 max-w-2xl text-base leading-7 text-zinc-500 sm:text-lg">
+                I'm <span className="font-medium text-zinc-900">Your Name</span>
+                , a software engineer focused on building thoughtful,
+                performant, and scalable products for the web.
               </p>
 
-              <div className="mt-9 flex flex-wrap gap-4">
+              <div className="mt-10 flex flex-wrap items-center gap-3">
                 <a
                   href="#projects"
-                  className="rounded-full bg-violet-600 px-7 py-3.5 font-semibold transition hover:bg-violet-500"
+                  className="group flex items-center gap-2 rounded-full bg-zinc-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-zinc-700"
                 >
-                  View My Work →
+                  View my work
+                  <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight />
+                  </span>
                 </a>
 
                 <a
-                  href="#contact"
-                  className="rounded-full border border-white/15 px-7 py-3.5 font-semibold text-slate-200 transition hover:border-white/30 hover:bg-white/5"
+                  href="/resume.pdf"
+                  className="rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-medium transition hover:border-zinc-900"
                 >
-                  Contact Me
+                  Download résumé
                 </a>
-              </div>
-
-              <div className="mt-12 flex gap-8 text-sm text-slate-500">
-                <span>Based in Pakistan</span>
-                <span>•</span>
-                <span>3+ Years Experience</span>
               </div>
             </div>
 
-            {/* Hero card */}
-            <div className="relative mx-auto w-full max-w-sm">
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-violet-600 to-cyan-500 opacity-20 blur-2xl" />
-
-              <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl">
-                <div className="mb-8 flex items-center justify-between">
-                  <div className="flex gap-2">
-                    <span className="h-3 w-3 rounded-full bg-red-400" />
-                    <span className="h-3 w-3 rounded-full bg-yellow-400" />
-                    <span className="h-3 w-3 rounded-full bg-green-400" />
-                  </div>
-                  <span className="text-xs text-slate-500">portfolio.jsx</span>
-                </div>
-
-                <div className="space-y-3 font-mono text-sm">
-                  <p>
-                    <span className="text-violet-400">const</span>{" "}
-                    <span className="text-cyan-300">developer</span> = {"{"}
-                  </p>
-
-                  <p className="pl-5">
-                    name: <span className="text-green-300">"Alex"</span>,
-                  </p>
-
-                  <p className="pl-5">
-                    role:{" "}
-                    <span className="text-green-300">
-                      "Frontend Developer"
-                    </span>
-                    ,
-                  </p>
-
-                  <p className="pl-5">
-                    stack: [
-                    <span className="text-green-300">"React"</span>,{" "}
-                    <span className="text-green-300">"Tailwind"</span>],
-                  </p>
-
-                  <p className="pl-5">
-                    passion: <span className="text-orange-300">∞</span>,
-                  </p>
-
-                  <p>{"}"}</p>
-                </div>
-
-                <div className="mt-10 rounded-2xl bg-white/5 p-4">
-                  <div className="mb-2 flex justify-between text-xs">
-                    <span className="text-slate-400">Building</span>
-                    <span className="text-green-400">●</span>
-                  </div>
-
-                  <div className="h-2 overflow-hidden rounded-full bg-slate-800">
-                    <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" />
-                  </div>
-                </div>
-              </div>
+            <div className="mt-24 flex items-center gap-6 text-sm text-zinc-400">
+              <span>Scroll to explore</span>
+              <div className="h-px w-16 bg-zinc-300" />
             </div>
           </div>
         </section>
 
         {/* About */}
-        <section id="about" className="border-t border-white/5 py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="grid gap-12 md:grid-cols-2 md:items-center">
-              <div>
-                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
-                  About Me
-                </p>
+        <section id="about" className="border-t border-zinc-200 px-6 py-28">
+          <div className="mx-auto grid max-w-6xl gap-16 lg:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                01 — About
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                A little about me.
+              </h2>
+            </div>
 
-                <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-                  Turning ideas into
-                  <span className="text-slate-500"> real products.</span>
-                </h2>
-              </div>
+            <div className="space-y-6 text-base leading-8 text-zinc-500">
+              <p>
+                I’m a developer who enjoys turning complex problems into simple,
+                elegant products. I care deeply about the details — from
+                architecture and performance to the small interactions that make
+                an interface feel great.
+              </p>
 
-              <div className="space-y-5 text-slate-400 leading-7">
-                <p>
-                  I’m a frontend developer who enjoys solving complex problems
-                  with simple, intuitive interfaces.
-                </p>
+              <p>
+                Over the years, I’ve worked across the product lifecycle, from
+                understanding user needs and designing solutions to shipping,
+                measuring, and continuously improving them.
+              </p>
 
-                <p>
-                  My focus is on building responsive applications that look
-                  great, perform well, and provide an excellent user
-                  experience.
-                </p>
+              <p>
+                When I’m not coding, you’ll usually find me learning something
+                new, exploring ideas, or working on side projects.
+              </p>
 
-                <p>
-                  When I'm not coding, I enjoy exploring new technologies,
-                  improving my design skills, and working on side projects.
-                </p>
+              <div className="grid grid-cols-2 gap-8 border-t border-zinc-200 pt-8 sm:grid-cols-3">
+                <div>
+                  <p className="text-3xl font-semibold text-zinc-900">5+</p>
+                  <p className="mt-1 text-sm text-zinc-400">Years experience</p>
+                </div>
+
+                <div>
+                  <p className="text-3xl font-semibold text-zinc-900">20+</p>
+                  <p className="mt-1 text-sm text-zinc-400">Projects shipped</p>
+                </div>
+
+                <div>
+                  <p className="text-3xl font-semibold text-zinc-900">10+</p>
+                  <p className="mt-1 text-sm text-zinc-400">Technologies</p>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Skills */}
-        <section id="skills" className="bg-slate-900/40 py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
-              Skills
-            </p>
+        {/* Experience */}
+        <section
+          id="experience"
+          className="border-t border-zinc-200 bg-white px-6 py-28"
+        >
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-16">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                02 — Experience
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Where I’ve worked.
+              </h2>
+            </div>
 
-            <h2 className="text-4xl font-bold tracking-tight">
-              Technologies I work with
-            </h2>
-
-            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {skills.map((skill) => (
+            <div className="divide-y divide-zinc-200">
+              {experiences.map((experience, index) => (
                 <div
-                  key={skill}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center text-sm font-medium text-slate-300 transition hover:-translate-y-1 hover:border-violet-400/40 hover:bg-violet-400/5"
+                  key={index}
+                  className="grid gap-5 py-10 md:grid-cols-[180px_1fr_140px]"
                 >
-                  {skill}
+                  <p className="text-sm font-medium text-zinc-400">
+                    {experience.period}
+                  </p>
+
+                  <div>
+                    <h3 className="text-lg font-semibold">
+                      {experience.role}
+                    </h3>
+                    <p className="mt-1 text-sm text-zinc-500">
+                      {experience.company}
+                    </p>
+                    <p className="mt-5 max-w-2xl text-sm leading-7 text-zinc-500">
+                      {experience.description}
+                    </p>
+                  </div>
+
+                  <div className="hidden justify-end md:flex">
+                    <span className="h-fit rounded-full border border-zinc-200 px-3 py-1 text-xs text-zinc-400">
+                      Full-time
+                    </span>
+                  </div>
                 </div>
               ))}
             </div>
@@ -242,155 +305,132 @@ function App() {
         </section>
 
         {/* Projects */}
-        <section id="projects" className="py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <section id="projects" className="border-t border-zinc-200 px-6 py-28">
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-16 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
               <div>
-                <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
-                  Selected Work
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                  03 — Selected Work
                 </p>
-
-                <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-                  Featured Projects
+                <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                  Things I’ve built.
                 </h2>
               </div>
 
               <a
-                href="#contact"
-                className="text-sm font-semibold text-slate-400 transition hover:text-white"
+                href="#"
+                className="flex items-center gap-2 text-sm font-medium text-zinc-500 hover:text-zinc-900"
               >
-                Have a project in mind? →
+                View GitHub
+                <ArrowUpRight />
               </a>
             </div>
 
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {projects.map((project) => (
-                <article
+            <div className="grid gap-6 md:grid-cols-2">
+              {projects.map((project, index) => (
+                <a
+                  href={project.link}
                   key={project.title}
-                  className="group overflow-hidden rounded-3xl border border-white/10 bg-slate-900 transition duration-300 hover:-translate-y-2 hover:border-white/20"
+                  className={`group rounded-3xl border border-zinc-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-xl hover:shadow-zinc-200/40 ${
+                    index === 0 ? "md:col-span-2" : ""
+                  }`}
                 >
                   <div
-                    className={`h-48 bg-gradient-to-br ${project.color} p-6`}
+                    className={`mb-12 rounded-2xl bg-zinc-100 ${
+                      index === 0 ? "h-72" : "h-56"
+                    }`}
                   >
-                    <div className="flex h-full items-end">
-                      <div className="w-full rounded-xl border border-white/20 bg-black/20 p-4 backdrop-blur-md">
-                        <div className="mb-3 flex gap-1.5">
-                          <span className="h-2 w-2 rounded-full bg-white/70" />
-                          <span className="h-2 w-2 rounded-full bg-white/50" />
-                          <span className="h-2 w-2 rounded-full bg-white/30" />
-                        </div>
-                        <div className="h-2 w-3/4 rounded bg-white/30" />
-                        <div className="mt-2 h-2 w-1/2 rounded bg-white/20" />
+                    <div className="flex h-full items-center justify-center text-sm text-zinc-400">
+                      Project preview
+                    </div>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-5">
+                    <div>
+                      <h3 className="text-xl font-semibold tracking-tight">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-500">
+                        {project.description}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.tags.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full bg-zinc-100 px-3 py-1.5 text-xs text-zinc-500"
+                          >
+                            {tag}
+                          </span>
+                        ))}
                       </div>
                     </div>
+
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 transition group-hover:bg-zinc-900 group-hover:text-white">
+                      <ArrowUpRight />
+                    </span>
                   </div>
-
-                  <div className="p-6">
-                    <h3 className="text-xl font-bold">{project.title}</h3>
-
-                    <p className="mt-3 text-sm leading-6 text-slate-400">
-                      {project.description}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-400"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <button className="mt-6 text-sm font-semibold text-white transition group-hover:text-violet-400">
-                      View Project ↗
-                    </button>
-                  </div>
-                </article>
+                </a>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Experience */}
-        <section className="border-y border-white/5 bg-slate-900/30 py-24">
-          <div className="mx-auto max-w-6xl px-6">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
-              Experience
-            </p>
+        {/* Skills */}
+        <section className="border-y border-zinc-200 bg-zinc-950 px-6 py-24 text-white">
+          <div className="mx-auto max-w-6xl">
+            <div className="grid gap-12 md:grid-cols-[0.7fr_1.3fr]">
+              <div>
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">
+                  04 — Skills
+                </p>
+                <h2 className="text-3xl font-semibold tracking-tight">
+                  Tools I work with.
+                </h2>
+              </div>
 
-            <h2 className="text-4xl font-bold">My journey</h2>
-
-            <div className="mt-12 space-y-8">
-              {[
-                {
-                  year: "2024 — Present",
-                  role: "Senior Frontend Developer",
-                  company: "Creative Studio",
-                },
-                {
-                  year: "2022 — 2024",
-                  role: "Frontend Developer",
-                  company: "Digital Agency",
-                },
-                {
-                  year: "2021 — 2022",
-                  role: "Junior Web Developer",
-                  company: "Tech Startup",
-                },
-              ].map((item) => (
-                <div
-                  key={item.year}
-                  className="grid gap-3 border-l border-violet-400/30 pl-6 md:grid-cols-[180px_1fr]"
-                >
-                  <span className="text-sm text-violet-400">{item.year}</span>
-
-                  <div>
-                    <h3 className="text-lg font-semibold">{item.role}</h3>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {item.company}
-                    </p>
-                  </div>
-                </div>
-              ))}
+              <div className="flex flex-wrap content-start gap-3">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-zinc-800 px-5 py-2.5 text-sm text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
         {/* Contact */}
-        <section id="contact" className="py-28">
-          <div className="mx-auto max-w-4xl px-6 text-center">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-violet-400">
-              Get In Touch
-            </p>
+        <section id="contact" className="px-6 py-32">
+          <div className="mx-auto max-w-6xl">
+            <div className="max-w-3xl">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400">
+                05 — Contact
+              </p>
 
-            <h2 className="text-5xl font-black tracking-tight sm:text-6xl">
-              Let's build something
-              <span className="block text-slate-500">great together.</span>
-            </h2>
+              <h2 className="text-5xl font-semibold leading-tight tracking-[-0.04em] sm:text-7xl">
+                Have a project
+                <br />
+                <span className="text-zinc-400">in mind?</span>
+              </h2>
 
-            <p className="mx-auto mt-6 max-w-xl text-slate-400">
-              Have an idea, a project, or just want to say hello? I'd love to
-              hear from you.
-            </p>
+              <p className="mt-7 max-w-xl text-base leading-7 text-zinc-500">
+                I’m always open to discussing interesting products, ambitious
+                ideas, and opportunities to build something meaningful.
+              </p>
 
-            <a
-              href="mailto:hello@example.com"
-              className="mt-9 inline-flex rounded-full bg-white px-8 py-4 font-semibold text-slate-950 transition hover:bg-violet-100"
-            >
-              hello@example.com
-            </a>
-
-            <div className="mt-10 flex justify-center gap-6 text-sm text-slate-500">
-              <a href="#" className="transition hover:text-white">
-                GitHub
-              </a>
-              <a href="#" className="transition hover:text-white">
-                LinkedIn
-              </a>
-              <a href="#" className="transition hover:text-white">
-                Twitter
+              <a
+                href="mailto:hello@example.com"
+                className="group mt-9 inline-flex items-center gap-3 border-b border-zinc-900 pb-2 text-lg font-medium"
+              >
+                hello@example.com
+                <span className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1">
+                  <ArrowUpRight />
+                </span>
               </a>
             </div>
           </div>
@@ -398,14 +438,35 @@ function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/5 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 text-sm text-slate-600 sm:flex-row">
-          <p>© 2026 Alex. All rights reserved.</p>
-          <p>Designed & built with React + Tailwind.</p>
+      <footer className="border-t border-zinc-200 px-6 py-8">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 sm:flex-row sm:items-center">
+          <p className="text-sm text-zinc-400">
+            © {new Date().getFullYear()} Your Name. All rights reserved.
+          </p>
+
+          <div className="flex items-center gap-5 text-zinc-400">
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-zinc-900"
+              aria-label="GitHub"
+            >
+              <GithubIcon />
+            </a>
+
+            <a
+              href="https://linkedin.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-zinc-900"
+              aria-label="LinkedIn"
+            >
+              <LinkedinIcon />
+            </a>
+          </div>
         </div>
       </footer>
     </div>
   );
 }
-
-export default App;
